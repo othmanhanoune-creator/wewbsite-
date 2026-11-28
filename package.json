@@ -1,0 +1,11 @@
+{
+  "name": "website",
+  "private": true,
+  "scripts": {
+    "test:visual": "playwright test",
+    "test:visual:update": "playwright test --update-snapshots"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}
