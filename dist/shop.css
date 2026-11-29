@@ -649,8 +649,8 @@ dialog::backdrop { background-color: var(--scrim); }
   .hero-copy h1 { font-size: clamp(2.6rem, 10.2vw, 4.1rem); }
   .hero-copy p { margin: 11px auto 14px; max-width: 29ch; }
   .hero-copy .button { min-height: 48px; }
-  .hero-visual { position: relative; inset: auto; width: 100%; aspect-ratio: 1.82; max-height: 340px; }
-  .hero-visual img { object-position: 54% 65%; }
+  .hero-visual { position: relative; inset: auto; width: 100%; aspect-ratio: 1.57; max-height: 340px; }
+  .hero-visual img { position: absolute; inset: 0; object-position: 54% 70%; }
 
   .featured { padding-top: 19px; }
   .section-head { margin-bottom: 13px; }
@@ -683,7 +683,7 @@ dialog::backdrop { background-color: var(--scrim); }
   .story-copy h2 { max-width: none; }
 
   .catalogue, .product-page { padding-top: 18px; }
-  .catalogue-heading { display: grid; align-items: stretch; margin-bottom: 12px; }
+  .catalogue-heading { display: grid; grid-template-columns: minmax(0, 1fr); margin-bottom: 12px; }
   .search-box { width: 100%; }
   .catalogue-toolbar { margin-bottom: 15px; }
   .product-detail { grid-template-columns: minmax(0, 1fr); gap: 21px; }
