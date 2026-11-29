@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Explore Little Wood, an interactive prototype for an Ireland-first wooden toy shop.">
+  <meta name="theme-color" content="#23483a">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/display.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="shop.css">
+  <script defer src="shop.js"></script>
+  <title>Little Wood | Wooden Toy Shop</title>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 32 32"><path d="M3 26v-4a13 13 0 0 1 26 0v4h-5v-4a8 8 0 0 0-16 0v4z" fill="currentColor" stroke="none"/><path d="M11 26v-4a5 5 0 0 1 10 0v4z" fill="currentColor" stroke="none"/><circle cx="16" cy="5" r="2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="bag-icon" viewBox="0 0 24 24"><path d="M5 8h14l1.5 13h-17zM9 9V6a3 3 0 0 1 6 0v3"/></symbol>
+    <symbol id="close-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="filter-icon" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M9 4v6m6 4v6"/></symbol>
+    <symbol id="parcel-icon" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5M12 12v9M8 5.2l8 4.5"/></symbol>
+    <symbol id="gift-icon" viewBox="0 0 24 24"><path d="M4 11h16v10H4zM3 7h18v4H3zm9 0v14M12 7H8.5a2 2 0 1 1 1.7-3.1L12 7zm0 0h3.5a2 2 0 1 0-1.7-3.1L12 7z"/></symbol>
+    <symbol id="info-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+    <symbol id="chevron-icon" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="zoom-icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4m-9.5-12v5m-2.5-2.5h5"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="notice">Storefront preview <span aria-hidden="true"></span> Ireland <span aria-hidden="true"></span> EUR €</div>
+  <header class="site-head">
+    <div class="shell head-inner">
+      <a class="wordmark" href="./" aria-label="Little Wood home"><svg aria-hidden="true"><use href="#mark"></use></svg><span>Little Wood</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#shop" data-jump="all">Shop toys</a>
+        <a href="#shop" data-jump="age">Shop by age</a>
+        <a href="#shop" data-jump="gift">Gifts</a>
+      </nav>
+      <div class="head-actions">
+        <a class="icon-button" href="#catalog-search" aria-label="Search toys"><svg aria-hidden="true"><use href="#search-icon"></use></svg></a>
+        <button class="basket-button" type="button" id="open-bag" aria-label="Basket, 0 items"><svg aria-hidden="true"><use href="#bag-icon"></use></svg><span class="bag-label">Basket</span><span id="bag-count" class="bag-count">0</span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="shell hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title"><span>Wooden toys</span> <span>for big</span> <span>imaginations.</span></h1>
+        <p>From first towers to make-believe worlds.</p>
+        <a href="#shop" class="button" data-jump="all">Shop wooden toys</a>
+      </div>
+      <picture class="hero-photo">
+        <source media="(max-width: 680px)" srcset="assets/hero-small.webp">
+        <img src="assets/hero.webp" width="1260" height="840" alt="A wooden forest train winding past miniature trees and a little painted cottage" fetchpriority="high">
+      </picture>
+    </section>
+    <div class="shell shortcuts" aria-label="Ways to shop">
+      <a href="#shop" data-jump="age"><svg aria-hidden="true"><use href="#parcel-icon"></use></svg><span>Find toys by age</span></a>
+      <a href="#shop" data-jump="gift"><svg aria-hidden="true"><use href="#gift-icon"></use></svg><span>Find a gift</span></a>
+      <a href="#safety"><svg aria-hidden="true"><use href="#info-icon"></use></svg><span>Toy safety &amp; delivery</span></a>
+    </div>
+    <section class="shell shop" id="shop" aria-labelledby="shop-title">
+      <div class="shop-heading">
+        <div><h2 id="shop-title">The toy shelf</h2><p>Pick something to build, stack or pretend with.</p></div>
+        <label class="search-field"><svg aria-hidden="true"><use href="#search-icon"></use></svg><span class="sr-only">Search toys</span><input id="catalog-search" type="search" placeholder="Search toys" autocomplete="off" maxlength="80"></label>
+      </div>
+      <div class="shop-tools">
+        <div class="filter-group" role="group" aria-label="Toy type and gifts">
+          <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All toys</button>
+          <button type="button" class="filter-chip" data-filter="build" aria-pressed="false">Build &amp; stack</button>
+          <button type="button" class="filter-chip" data-filter="pretend" aria-pressed="false">Pretend play</button>
+          <button type="button" class="filter-chip" data-filter="puzzles" aria-pressed="false">Puzzles</button>
+          <button type="button" class="filter-chip" data-filter="gift" aria-pressed="false">Gifts</button>
+        </div>
+        <div class="age-wrap"><label for="age">Shop by age</label><svg aria-hidden="true"><use href="#chevron-icon"></use></svg><select id="age"><option value="all">Any age</option><option value="1">For age 1</option><option value="2">For age 2</option><option value="3">For age 3</option></select></div>
+      </div>
+      <p class="sr-only" id="results" role="status"></p>
+      <ul class="products" id="products">
+        <li class="product-card" data-id="fern-train" data-name="Fernwood Train" data-price="3400" data-age="3" data-categories="pretend gift" data-description="A painted wooden engine with two wagons and loose wood blocks for building a different little railway each time." data-code="LW-DEMO-01">
+          <button class="product-link" type="button" aria-label="View Fernwood Train">
+            <span class="card-image"><img src="assets/fern-train.webp" width="440" height="440" alt="" loading="lazy" decoding="async"></span>
+            <span class="card-body"><span class="card-name">Fernwood Train</span><strong>€34.00</strong></span>
+            <span class="age-caption">Sample age label: 3+</span>
+          </button>
+        </li>
+        <li class="product-card" data-id="rainbow" data-name="Rainbow Stacker" data-price="2400" data-age="1" data-categories="build gift" data-description="Six nested wooden arches to balance, stack and turn into tunnels." data-code="LW-DEMO-02">
+          <button class="product-link" type="button" aria-label="View Rainbow Stacker">
+            <span class="card-image"><img src="assets/rainbow.webp" width="440" height="440" alt="" loading="lazy" decoding="async"></span>
+            <span class="card-body"><span class="card-name">Rainbow Stacker</span><strong>€24.00</strong></span>
+            <span class="age-caption">Sample age label: 1+</span>
+          </button>
+        </li>
+        <li class="product-card" data-id="blocks" data-name="Little Builder Blocks" data-price="2900" data-age="2" data-categories="build" data-description="Painted and natural wood shapes for towers, bridges and small towns." data-code="LW-DEMO-03">
+          <button class="product-link" type="button" aria-label="View Little Builder Blocks">
+            <span class="card-image"><img src="assets/blocks.webp" width="440" height="440" alt="" loading="lazy" decoding="async"></span>
+            <span class="card-body"><span class="card-name">Little Builder Blocks</span><strong>€29.00</strong></span>
+            <span class="age-caption">Sample age label: 2+</span>
+          </button>
+        </li>
+        <li class="product-card" data-id="animals" data-name="Woodland Friends" data-price="2200" data-age="3" data-categories="pretend gift" data-description="A chunky fox, bear and owl for making up woodland stories." data-code="LW-DEMO-04">
+          <button class="product-link" type="button" aria-label="View Woodland Friends">
+            <span class="card-image"><img src="assets/animals.webp" width="440" height="440" alt="" loading="lazy" decoding="async"></span>
+            <span class="card-body"><span class="card-name">Woodland Friends</span><strong>€22.00</strong></span>
+            <span class="age-caption">Sample age label: 3+</span>
+          </button>
+        </li>
+        <li class="product-card" data-id="puzzle" data-name="Shape Garden Puzzle" data-price="1800" data-age="2" data-categories="puzzles gift" data-description="Bright wooden shapes that lift out of a plain wood board." data-code="LW-DEMO-05">
+          <button class="product-link" type="button" aria-label="View Shape Garden Puzzle">
+            <span class="card-image"><img src="assets/puzzle.webp" width="440" height="440" alt="" loading="lazy" decoding="async"></span>
+            <span class="card-body"><span class="card-name">Shape Garden Puzzle</span><strong>€18.00</strong></span>
+            <span class="age-caption">Sample age label: 2+</span>
+          </button>
+        </li>
+        <li class="product-card" data-id="market" data-name="Saturday Market" data-price="5900" data-age="3" data-categories="pretend" data-description="A table-top wooden market stall with a striped canopy and pieces of toy produce." data-code="LW-DEMO-06">
+          <button class="product-link" type="button" aria-label="View Saturday Market">
+            <span class="card-image"><img src="assets/market.webp" width="440" height="440" alt="" loading="lazy" decoding="async"></span>
+            <span class="card-body"><span class="card-name">Saturday Market</span><strong>€59.00</strong></span>
+            <span class="age-caption">Sample age label: 3+</span>
+          </button>
+        </li>
+      </ul>
+      <div class="empty" id="empty-results" hidden><h3>No toys match</h3><p>Try another search or clear your filters.</p><button class="button quiet" id="reset-filters" type="button">Clear filters</button></div>
+    </section>
+    <section class="safety shell" id="safety" aria-labelledby="safety-title">
+      <div class="safety-lead"><h2 id="safety-title">Before you buy</h2><p>This is a shop prototype. The catalogue and prices are samples.</p></div>
+      <div class="faq">
+        <details><summary>Toy safety and age guidance</summary><p>Each sample shows where verified age guidance, product IDs, manufacturer details and safety warnings will appear. Sample ages are for demonstration and aren’t safety recommendations.</p></details>
+        <details><summary>Delivery and returns</summary><p>The demo uses Republic of Ireland delivery in euros. Actual delivery times, charges and return terms will appear here before the shop opens.</p></details>
+        <details><summary>How demo checkout works</summary><p>Your basket is kept in this browser when local storage is available. The demo doesn’t ask for personal information or take payments.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="wordmark" href="./" aria-label="Little Wood home"><svg aria-hidden="true"><use href="#mark"></use></svg><span>Little Wood</span></a>
+      <p>Wooden toy shop prototype</p>
+      <nav aria-label="Footer"><a href="#shop">Shop toys</a><a href="#safety">Safety &amp; delivery</a></nav>
+    </div>
+  </footer>
+  <dialog id="product-dialog" class="product-dialog" aria-labelledby="product-title">
+    <div class="dialog-bar"><span>Sample product</span><button class="icon-button close" type="button" aria-label="Close product" autofocus><svg aria-hidden="true"><use href="#close-icon"></use></svg></button></div>
+    <div class="product-detail">
+      <button type="button" class="zoom-button" id="zoom-photo" aria-label="Enlarge product photo" aria-pressed="false"><img id="detail-image" width="440" height="440" alt=""><span class="zoom-label"><svg aria-hidden="true"><use href="#zoom-icon"></use></svg></span></button>
+      <div class="detail-copy"><h2 id="product-title"></h2><p class="detail-price" id="product-price"></p><p id="product-description"></p><dl class="detail-facts"><div><dt>Sample age label</dt><dd id="product-age"></dd></div><div><dt>Product ID</dt><dd id="product-code"></dd></div></dl>
+        <div class="safety-note"><strong>Safety information</strong><p>Verified warnings, manufacturer details and any required responsible-person details will be shown before sale. Sample age labels are illustrative.</p></div>
+        <button class="button" id="add-product" type="button">Add to basket</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="bag-dialog" class="bag-dialog" aria-labelledby="bag-title">
+    <div class="dialog-bar"><h2 id="bag-title">Your basket</h2><button class="icon-button close" type="button" aria-label="Close basket" autofocus><svg aria-hidden="true"><use href="#close-icon"></use></svg></button></div>
+    <div id="bag-body" class="bag-body"></div>
+    <div id="bag-bottom" class="bag-bottom" hidden><div class="total"><span>Subtotal</span><strong id="bag-subtotal"></strong></div><p>Delivery is shown in the demo checkout.</p><button class="button" id="show-checkout" type="button">Continue to demo checkout</button></div>
+  </dialog>
+  <dialog id="checkout-dialog" class="checkout-dialog" aria-labelledby="checkout-title">
+    <div class="dialog-bar"><h2 id="checkout-title" tabindex="-1">Demo checkout</h2><button class="icon-button close" type="button" aria-label="Close checkout"><svg aria-hidden="true"><use href="#close-icon"></use></svg></button></div>
+    <div class="checkout-body">
+      <div id="checkout-review">
+        <p>Try the final order step. No payment or personal details are needed.</p>
+        <dl id="checkout-summary"></dl>
+        <div class="checkout-actions"><button class="button" type="button" id="complete-demo">Place demo order</button><button class="button quiet" type="button" id="back-to-bag">Back to basket</button></div>
+      </div>
+      <div id="checkout-success" hidden><h3 tabindex="-1">Demo order complete</h3><p>No payment was taken and no items will ship.</p><button class="button close" type="button">Keep browsing</button></div>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-atomic="true"></div>
+  <noscript><p class="noscript">Enable JavaScript to try the filters, basket and demo checkout.</p></noscript>
+</body>
+</html>

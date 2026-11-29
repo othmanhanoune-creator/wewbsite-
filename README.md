@@ -27,3 +27,7 @@ VISUAL_TEST_URL=http://localhost:3000/ npm run test:visual
 ```
 
 Use the same operating system and Playwright browser version for baseline creation and comparisons. Set `VISUAL_TEST_URL` to the page to capture. The visual test is skipped when that variable is unset, so this starter repository can be installed before the website is ready.
+
+## Little Wood storefront prototype
+
+Serve the prototype with `python -m http.server 3000 --directory dist` and open `http://localhost:3000/`. No build step or API keys are needed. The catalogue, images and prices are illustrative. Checkout is a browser-only demonstration and has no payment, order or personal data collection.
