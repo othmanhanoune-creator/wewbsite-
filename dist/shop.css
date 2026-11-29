@@ -1,4 +1,4 @@
-/* Hallmark 2.0.0 | Little Wood V2 | fast prototype | signature: the woodland railway at dusk | material: illustrative product photography */
+/* Hallmark 2.0.0 | Little Wood V3 | shop layout study | signature: the woodland railway at dusk | material: illustrative product photography */
 /* Critique: review the catalogue path, product safety disclosure and mobile purchase controls. */
 @font-face{font-family:Little Wood Display;src:url("assets/store-display.woff") format("woff");font-style:normal;font-weight:800;font-display:swap}
 :root{
@@ -6,7 +6,7 @@
   --text:#262d25;--muted:#53594c;--rust:#a24f3b;--rule:#d8d5c8;--sage:#e7ede0;
   --white:#fff;--overlay:#142a21a1;--shadow:#182d242e;--focus:#9a3b25;--clear:transparent;
   --display:"Little Wood Display","Arial Rounded MT Bold",system-ui,sans-serif;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;
-  --shell:1440px;--gutter:clamp(16px,4vw,64px);--ease:cubic-bezier(.2,.75,.25,1)
+  --shell:1216px;--gutter:clamp(16px,3vw,32px);--ease:cubic-bezier(.2,.75,.25,1)
 }
 *,*::before,*::after{box-sizing:border-box}
 html,body{overflow-x:clip}
@@ -321,4 +321,155 @@ dialog::backdrop{background:var(--overlay)}
 @media(prefers-reduced-motion:reduce){
   .hero-offer,.collection img{transition:none}
   .hero-offer:hover,.collection:hover img{transform:none}
+}
+
+/* Shop structure */
+:root {
+  --shop-top:96px;
+  --shop-border:#dfe4d7;
+  --shelf:#e2ebdc;
+  --age-band:#f1e7d4;
+  --gift-band:#e5e8f1;
+  --section-gap:clamp(48px,6vw,64px);
+}
+[id]{scroll-margin-top:calc(var(--shop-top) + 20px)}
+.site-head{
+  position:sticky;top:0;z-index:4;background:var(--cream);
+  border-bottom:1px solid var(--shop-border)
+}
+.head-inner{
+  grid-template-columns:1fr auto 1fr;min-height:56px;gap:8px;padding-top:0
+}
+.head-inner .wordmark{grid-column:2;grid-row:1}
+.head-inner .nav-search{justify-self:start;grid-column:1;grid-row:1}
+.head-inner .head-actions{grid-column:3;grid-row:1}
+.head-region{font-size:.78rem;color:var(--muted);margin-right:5px;white-space:nowrap}
+.head-inner .basket-button{min-height:42px}
+.main-nav{
+  justify-content:center;gap:clamp(20px,4vw,54px);margin:0 auto;border-top:1px solid var(--shop-border)
+}
+.main-nav>a,.shop-menu summary{
+  display:flex;align-items:center;min-height:40px;font-size:.88rem;font-weight:650
+}
+.shop-menu summary{gap:4px;cursor:pointer;list-style:none;white-space:nowrap;color:var(--dark)}
+.shop-menu summary::-webkit-details-marker{display:none}
+.shop-menu summary svg{width:14px;height:14px}
+.shop-menu[open] summary svg{transform:rotate(180deg)}
+.menu-wrap{
+  position:absolute;inset:auto 0 auto;background:var(--cream);border-top:1px solid var(--shop-border);
+  box-shadow:0 16px 32px var(--shadow);max-height:calc(100dvh - 115px);overflow-y:auto
+}
+.menu-content{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;padding:28px 0}
+.menu-content h2{font-size:1rem;margin:4px 0 8px}
+.menu-content a{
+  display:flex;min-height:39px;white-space:normal;font-size:.9rem;font-weight:500;padding:2px 0
+}
+.menu-content .menu-feature{
+  display:grid;grid-template-columns:65px minmax(0,1fr);gap:2px 10px;align-content:center;
+  border-radius:6px;background:var(--shelf);padding:10px
+}
+.menu-feature img{grid-row:span 2;aspect-ratio:1;object-fit:cover;border-radius:4px}
+.menu-feature span{font-size:.78rem}
+.hero{margin-top:17px;margin-bottom:24px}
+.shop-band{padding:var(--section-gap) 0}
+.featured{background:var(--shelf)}
+.band-heading{
+  display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:18px
+}
+.band-heading h2,.story-copy h2,.gifts-inner h2{font-size:clamp(1.85rem,3.7vw,3.15rem);text-wrap:initial}
+.band-heading p,.story-copy p,.gifts-inner p{color:var(--muted)}
+.rail-actions{display:flex;gap:7px;align-self:center}
+.rail-button{
+  border:1px solid var(--green);border-radius:50%;background:var(--cream)
+}
+.rail-button:first-child svg{transform:rotate(180deg)}
+.rail-button:disabled{opacity:.42;cursor:default}
+.toy-rail{
+  display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 80px) / 4.3);
+  gap:20px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;
+  padding:4px 4px 12px;margin:0 -4px;list-style:none;scrollbar-color:var(--green) var(--shelf);
+  scrollbar-width:thin
+}
+.toy-rail>li{min-width:0;scroll-snap-align:start}
+.rail-product{
+  display:block;width:100%;padding:0;color:var(--dark);background:var(--clear);
+  border:0;text-align:left
+}
+.rail-product img{
+  aspect-ratio:1;object-fit:cover;border-radius:8px;margin-bottom:10px
+}
+.rail-product:hover strong{text-decoration:underline}
+.rail-product-title{display:flex;justify-content:space-between;gap:4px 10px;align-items:baseline;flex-wrap:wrap}
+.rail-product-title span{font-weight:650;font-size:.88rem;white-space:nowrap}
+.rail-age{display:block;margin-top:3px;color:var(--muted);font-size:.83rem}
+.story{background:var(--cream)}
+.story-inner{
+  max-width:1088px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  gap:clamp(24px,7vw,90px);align-items:center
+}
+.story-gallery{position:relative;padding:0 15% 8% 0}
+.story-scene{aspect-ratio:1.36;object-fit:cover;border-radius:10px}
+.story-detail{
+  position:absolute;right:0;bottom:0;width:40%;aspect-ratio:1;object-fit:cover;
+  border:5px solid var(--cream);border-radius:9px;box-shadow:0 10px 30px var(--shadow)
+}
+.story-copy{max-width:360px}
+.story-copy p{margin:12px 0 18px}
+.age-band{background:var(--age-band)}
+.age-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.age-tile{
+  display:block;background:var(--cream);border-radius:8px;overflow:clip;
+  color:var(--dark);text-decoration:none
+}
+.age-tile img{aspect-ratio:1.16;object-fit:cover}
+.age-tile span{
+  display:block;padding:12px 16px;font-family:var(--display);font-weight:800
+}
+.age-tile:hover span{text-decoration:underline}
+.gifts-band{background:var(--gift-band);padding:clamp(30px,4.6vw,54px) 0}
+.gifts-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.gifts-inner p{margin-top:5px}
+.gift-links{display:flex;gap:8px;flex-wrap:wrap}
+.gift-links a{
+  display:inline-flex;align-items:center;min-height:44px;padding:7px 13px;
+  border:1px solid var(--green);border-radius:6px;color:var(--dark);font-weight:650;
+  text-decoration:none;background:var(--cream)
+}
+.gift-links a:hover{background:var(--shelf)}
+.collections{padding-top:var(--section-gap)}
+.select-filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.site-footer{padding:0;background:var(--shelf);color:var(--dark)}
+.footer-inner{
+  display:grid;grid-template-columns:1.3fr 1fr 1fr;align-items:start;
+  gap:clamp(20px,5vw,54px);padding-block:clamp(30px,5vw,54px)
+}
+.footer-inner nav{display:grid;gap:7px;align-items:start;justify-items:start}
+.footer-inner .wordmark,.footer-inner .wordmark svg{color:var(--dark)}
+.footer-brand p{margin-top:10px}
+.footer-baseline{background:var(--cream);border-top:1px solid var(--shop-border);font-size:.82rem}
+.footer-baseline>.shell{display:flex;justify-content:space-between;gap:9px;padding-block:14px}
+@media(max-width:900px){
+  .toy-rail{grid-auto-columns:calc((100% - 40px) / 2.8)}
+}
+@media(max-width:700px){
+  :root{--shop-top:96px}
+  .head-inner .nav-search{padding:0;border:0;min-width:44px}
+  .head-region{display:none}
+  .main-nav{gap:clamp(10px,3vw,24px)}
+  .main-nav>a,.shop-menu summary{font-size:clamp(.74rem,3.1vw,.86rem)}
+  .menu-content{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:18px 0}
+  .menu-content .menu-feature{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .hero{margin-top:12px;margin-bottom:17px}
+  .band-heading{align-items:start}
+  .band-heading p{font-size:.88rem;text-align:right}
+  .toy-rail{gap:12px;grid-auto-columns:62%}
+  .story-inner{grid-template-columns:minmax(0,1fr)}
+  .story-copy{padding-inline:2px}
+  .age-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .age-tile span{padding:9px 11px}
+  .gifts-inner{display:grid;gap:12px}
+  .gift-links a{font-size:.86rem}
+  .footer-inner{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .footer-brand{grid-column:1/-1}
+  .footer-baseline>.shell{flex-wrap:wrap}
 }

@@ -5,6 +5,8 @@ const cardEls = [...document.querySelectorAll(".product-card")];
 const catalog = new Map(cardEls.map(card => [card.dataset.id, card.dataset]));
 const search = byId("catalog-search");
 const age = byId("age");
+const budget = byId("budget");
+const shopMenu = byId("shop-menu");
 const chips = [...document.querySelectorAll("[data-filter]")];
 const productDialog = byId("product-dialog");
 const bagDialog = byId("bag-dialog");
@@ -61,13 +63,15 @@ function notify(message) {
 function applyFilters() {
   const query = search.value.trim().toLocaleLowerCase("en-IE");
   const selectedAge = age.value;
+  const selectedBudget = budget.value;
   let count = 0;
   for (const card of cardEls) {
     const toy = card.dataset;
     const matchesCategory = category === "all" || toy.categories.split(" ").includes(category);
     const matchesAge = selectedAge === "all" || Number(toy.age) <= Number(selectedAge);
+    const matchesBudget = selectedBudget === "all" || Number(toy.price) < Number(selectedBudget);
     const matchesSearch = `${toy.name} ${toy.description}`.toLocaleLowerCase("en-IE").includes(query);
-    card.hidden = !(matchesCategory && matchesAge && matchesSearch);
+    card.hidden = !(matchesCategory && matchesAge && matchesBudget && matchesSearch);
     if (!card.hidden) count++;
   }
   byId("results").textContent = `${count} ${count === 1 ? "toy" : "toys"} found.`;
@@ -83,9 +87,11 @@ function selectCategory(value) {
 for (const chip of chips) chip.addEventListener("click", () => selectCategory(chip.dataset.filter));
 search.addEventListener("input", applyFilters);
 age.addEventListener("change", applyFilters);
+budget.addEventListener("change", applyFilters);
 byId("reset-filters").addEventListener("click", () => {
   search.value = "";
   age.value = "all";
+  budget.value = "all";
   selectCategory("all");
   chips[0].focus({ preventScroll: true });
 });
@@ -93,12 +99,40 @@ byId("reset-filters").addEventListener("click", () => {
 for (const link of document.querySelectorAll("[data-jump]")) {
   link.addEventListener("click", () => {
     search.value = "";
-    age.value = "all";
+    age.value = link.dataset.filterAge || "all";
+    budget.value = link.dataset.filterBudget || "all";
+    shopMenu.open = false;
     const destination = link.dataset.jump;
     selectCategory(chips.some(chip => chip.dataset.filter === destination) ? destination : "all");
-    if (link.dataset.jump === "age") age.focus({ preventScroll: true });
   });
 }
+
+document.addEventListener("click", event => {
+  if (shopMenu.open && !shopMenu.contains(event.target)) shopMenu.open = false;
+});
+shopMenu.addEventListener("keydown", event => {
+  if (event.key === "Escape" && shopMenu.open) {
+    shopMenu.open = false;
+    shopMenu.querySelector("summary").focus();
+  }
+});
+
+const featuredRail = byId("featured-rail");
+const railButtons = [...document.querySelectorAll("[data-rail-step]")];
+function updateRailControls() {
+  railButtons[0].disabled = featuredRail.scrollLeft <= 2;
+  railButtons[1].disabled = featuredRail.scrollLeft + featuredRail.clientWidth >= featuredRail.scrollWidth - 2;
+}
+for (const button of railButtons) {
+  button.addEventListener("click", () => {
+    const gap = Number.parseFloat(getComputedStyle(featuredRail).columnGap) || 0;
+    const step = featuredRail.firstElementChild.getBoundingClientRect().width + gap;
+    featuredRail.scrollBy({ left: step * Number(button.dataset.railStep) });
+  });
+}
+featuredRail.addEventListener("scroll", updateRailControls, { passive: true });
+window.addEventListener("resize", updateRailControls);
+updateRailControls();
 
 function setZoom(zoomed) {
   const control = byId("zoom-photo");

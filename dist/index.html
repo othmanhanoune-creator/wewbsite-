@@ -24,23 +24,36 @@
     <symbol id="gift-icon" viewBox="0 0 24 24"><path d="M4 11h16v10H4zM3 7h18v4H3zm9 0v14M12 7H8.5a2 2 0 1 1 1.7-3.1L12 7zm0 0h3.5a2 2 0 1 0-1.7-3.1L12 7z"/></symbol>
     <symbol id="info-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
     <symbol id="chevron-icon" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="rail-arrow" viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5"/></symbol>
     <symbol id="zoom-icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4m-9.5-12v5m-2.5-2.5h5"/></symbol>
   </svg>
   <a class="skip" href="#main">Skip to content</a>
   <div class="notice"><span>Storefront preview</span><span class="notice-divider" aria-hidden="true"></span><span>Ireland</span><span class="notice-divider" aria-hidden="true"></span><span>EUR €</span></div>
   <header class="site-head">
     <div class="shell head-inner">
+      <a class="icon-button nav-search" href="#catalog-search" aria-label="Search toys"><svg aria-hidden="true"><use href="#search-icon"></use></svg><span>Search</span></a>
       <a class="wordmark" href="./" aria-label="Little Wood home"><svg aria-hidden="true"><use href="#mark"></use></svg><span>Little Wood</span></a>
-      <nav class="main-nav" aria-label="Main navigation">
-        <a href="#shop" data-jump="all">Shop toys</a>
-        <a href="#shop" data-jump="age">Shop by age</a>
-        <a href="#shop" data-jump="gift">Gifts</a>
-      </nav>
       <div class="head-actions">
-        <a class="icon-button nav-search" href="#catalog-search" aria-label="Search toys"><svg aria-hidden="true"><use href="#search-icon"></use></svg><span>Search</span></a>
+        <span class="head-region">Ireland / €</span>
         <button class="basket-button" type="button" id="open-bag" aria-label="Basket, 0 items"><svg aria-hidden="true"><use href="#bag-icon"></use></svg><span class="bag-label">Basket</span><span id="bag-count" class="bag-count">0</span></button>
       </div>
     </div>
+    <nav class="shell main-nav" aria-label="Main navigation">
+      <details class="shop-menu" id="shop-menu">
+        <summary>Shop toys <svg aria-hidden="true"><use href="#chevron-icon"></use></svg></summary>
+        <div class="menu-wrap">
+          <div class="shell menu-content">
+            <div><h2>By play type</h2><a href="#shop" data-jump="build">Build &amp; stack</a><a href="#shop" data-jump="pretend">Pretend play</a><a href="#shop" data-jump="puzzles">Puzzles</a></div>
+            <div><h2>By age</h2><a href="#shop" data-jump="all" data-filter-age="1">For age 1</a><a href="#shop" data-jump="all" data-filter-age="2">For age 2</a><a href="#shop" data-jump="all" data-filter-age="3">For age 3</a></div>
+            <div><h2>Gifts</h2><a href="#shop" data-jump="gift" data-filter-budget="2500">Gifts under €25</a><a href="#shop" data-jump="gift" data-filter-budget="4000">Gifts under €40</a><a href="#shop" data-jump="all">View all toys</a></div>
+            <a href="#shop" class="menu-feature" data-jump="pretend"><img src="assets/fern-train.webp" width="440" height="440" alt="" loading="lazy" decoding="async"><strong>All aboard</strong><span>Explore wooden trains and playsets</span></a>
+          </div>
+        </div>
+      </details>
+      <a href="#ages">Shop by age</a>
+      <a href="#gifts">Gifts</a>
+      <a href="#collections">Collections</a>
+    </nav>
   </header>
   <main id="main">
     <section class="shell hero" aria-labelledby="hero-title">
@@ -54,7 +67,7 @@
         <p>Wooden toys for building, imagining and starting all over again.</p>
         <div class="hero-actions">
           <a href="#shop" class="button" data-jump="all">Shop wooden toys</a>
-          <a href="#shop" class="hero-secondary" data-jump="age">Shop by age</a>
+          <a href="#ages" class="hero-secondary">Shop by age</a>
         </div>
       </div>
       <button type="button" class="hero-offer" data-open-product="fern-train" aria-label="View Fernwood Train">
@@ -63,7 +76,78 @@
         <span class="offer-action" aria-hidden="true">View toy</span>
       </button>
     </section>
-    <section class="shell collections" aria-labelledby="collection-title">
+    <section class="shop-band featured" id="featured" aria-labelledby="featured-title">
+      <div class="shell">
+        <div class="band-heading">
+          <h2 id="featured-title">On the toy shelf</h2>
+          <div class="rail-actions" aria-label="Featured toy controls">
+            <button type="button" class="icon-button rail-button" data-rail-step="-1" aria-label="Previous toys" disabled><svg aria-hidden="true"><use href="#rail-arrow"></use></svg></button>
+            <button type="button" class="icon-button rail-button" data-rail-step="1" aria-label="More toys"><svg aria-hidden="true"><use href="#rail-arrow"></use></svg></button>
+          </div>
+        </div>
+        <ul class="toy-rail" id="featured-rail" tabindex="0" aria-label="Featured wooden toys">
+          <li><button type="button" class="rail-product" data-open-product="fern-train">
+            <img src="assets/fern-train.webp" width="440" height="440" alt="" loading="lazy" decoding="async">
+            <span class="rail-product-title"><strong>Fernwood Train</strong><span>€34.00</span></span><span class="rail-age">Sample age 3+</span>
+          </button></li>
+          <li><button type="button" class="rail-product" data-open-product="rainbow">
+            <img src="assets/rainbow.webp" width="440" height="440" alt="" loading="lazy" decoding="async">
+            <span class="rail-product-title"><strong>Rainbow Stacker</strong><span>€24.00</span></span><span class="rail-age">Sample age 1+</span>
+          </button></li>
+          <li><button type="button" class="rail-product" data-open-product="blocks">
+            <img src="assets/blocks.webp" width="440" height="440" alt="" loading="lazy" decoding="async">
+            <span class="rail-product-title"><strong>Little Builder Blocks</strong><span>€29.00</span></span><span class="rail-age">Sample age 2+</span>
+          </button></li>
+          <li><button type="button" class="rail-product" data-open-product="animals">
+            <img src="assets/animals.webp" width="440" height="440" alt="" loading="lazy" decoding="async">
+            <span class="rail-product-title"><strong>Woodland Friends</strong><span>€22.00</span></span><span class="rail-age">Sample age 3+</span>
+          </button></li>
+          <li><button type="button" class="rail-product" data-open-product="puzzle">
+            <img src="assets/puzzle.webp" width="440" height="440" alt="" loading="lazy" decoding="async">
+            <span class="rail-product-title"><strong>Shape Garden Puzzle</strong><span>€18.00</span></span><span class="rail-age">Sample age 2+</span>
+          </button></li>
+          <li><button type="button" class="rail-product" data-open-product="market">
+            <img src="assets/market.webp" width="440" height="440" alt="" loading="lazy" decoding="async">
+            <span class="rail-product-title"><strong>Saturday Market</strong><span>€59.00</span></span><span class="rail-age">Sample age 3+</span>
+          </button></li>
+        </ul>
+      </div>
+    </section>
+    <section class="shop-band story" aria-labelledby="story-title">
+      <div class="shell story-inner">
+        <div class="story-gallery">
+          <img class="story-scene" src="assets/hero.webp" width="1260" height="840" alt="An illustrated wooden railway with a bridge and a tiny cottage" loading="lazy" decoding="async">
+          <img class="story-detail" src="assets/fern-train.webp" width="440" height="440" alt="Sample Fernwood Train with wooden carriages" loading="lazy" decoding="async">
+        </div>
+        <div class="story-copy">
+          <h2 id="story-title">Next stop, Fernwood.</h2>
+          <p>A little locomotive, two wooden wagons and room to make up your own route.</p>
+          <button type="button" class="button quiet" data-open-product="fern-train">Explore the train</button>
+        </div>
+      </div>
+    </section>
+    <section class="shop-band age-band" id="ages" aria-labelledby="age-title">
+      <div class="shell">
+        <div class="band-heading"><h2 id="age-title">Shop by age</h2><p>Explore the sample age ranges.</p></div>
+        <div class="age-grid">
+          <a href="#shop" class="age-tile" data-jump="all" data-filter-age="1"><img src="assets/rainbow.webp" width="440" height="440" alt="" loading="lazy" decoding="async"><span>Age 1</span></a>
+          <a href="#shop" class="age-tile" data-jump="all" data-filter-age="2"><img src="assets/blocks.webp" width="440" height="440" alt="" loading="lazy" decoding="async"><span>Age 2</span></a>
+          <a href="#shop" class="age-tile" data-jump="all" data-filter-age="3"><img src="assets/animals.webp" width="440" height="440" alt="" loading="lazy" decoding="async"><span>Age 3</span></a>
+          <a href="#shop" class="age-tile" data-jump="all"><img src="assets/market.webp" width="440" height="440" alt="" loading="lazy" decoding="async"><span>All ages</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="shop-band gifts-band" id="gifts" aria-labelledby="gift-title">
+      <div class="shell gifts-inner">
+        <div><h2 id="gift-title">Make it a gift</h2><p>Find a little something within your budget.</p></div>
+        <nav aria-label="Gift budgets" class="gift-links">
+          <a href="#shop" data-jump="gift" data-filter-budget="2500">Under €25</a>
+          <a href="#shop" data-jump="gift" data-filter-budget="4000">Under €40</a>
+          <a href="#shop" data-jump="gift">All gifts</a>
+        </nav>
+      </div>
+    </section>
+    <section class="shell collections" id="collections" aria-labelledby="collection-title">
       <div class="collections-heading">
         <h2 id="collection-title">What shall we play?</h2>
         <a href="#shop" data-jump="all">Browse all toys</a>
@@ -85,7 +169,7 @@
     </section>
     <section class="shell shop" id="shop" aria-labelledby="shop-title">
       <div class="shop-heading">
-        <div><h2 id="shop-title">The toy shelf</h2><p>Browse the collection by play type or age.</p></div>
+        <div><h2 id="shop-title">All wooden toys</h2><p>Filter by play type, age or budget.</p></div>
         <label class="search-field"><svg aria-hidden="true"><use href="#search-icon"></use></svg><span class="sr-only">Search toys</span><input id="catalog-search" type="search" placeholder="Search toys" autocomplete="off" maxlength="80"></label>
       </div>
       <div class="shop-tools">
@@ -96,7 +180,10 @@
           <button type="button" class="filter-chip" data-filter="puzzles" aria-pressed="false">Puzzles</button>
           <button type="button" class="filter-chip" data-filter="gift" aria-pressed="false">Gifts</button>
         </div>
+        <div class="select-filters">
         <div class="age-wrap"><label for="age">Shop by age</label><svg aria-hidden="true"><use href="#chevron-icon"></use></svg><select id="age"><option value="all">Any age</option><option value="1">For age 1</option><option value="2">For age 2</option><option value="3">For age 3</option></select></div>
+          <div class="age-wrap"><label for="budget">Budget</label><svg aria-hidden="true"><use href="#chevron-icon"></use></svg><select id="budget"><option value="all">Any price</option><option value="2500">Under €25</option><option value="4000">Under €40</option></select></div>
+        </div>
       </div>
       <p class="sr-only" id="results" role="status"></p>
       <ul class="products" id="products">
@@ -156,10 +243,11 @@
   </main>
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <a class="wordmark" href="./" aria-label="Little Wood home"><svg aria-hidden="true"><use href="#mark"></use></svg><span>Little Wood</span></a>
-      <p>Storefront preview. Sample products and prices.</p>
-      <nav aria-label="Footer"><a href="#shop">Shop toys</a><a href="#safety">Safety &amp; delivery</a></nav>
+      <div class="footer-brand"><a class="wordmark" href="./" aria-label="Little Wood home"><svg aria-hidden="true"><use href="#mark"></use></svg><span>Little Wood</span></a><p>Wooden toy shop preview for Ireland.</p></div>
+      <nav aria-label="Shop links"><strong>Shop</strong><a href="#shop" data-jump="all">All wooden toys</a><a href="#ages">Shop by age</a><a href="#gifts">Gifts by budget</a></nav>
+      <nav aria-label="Help links"><strong>Before you buy</strong><a href="#safety">Toy safety</a><a href="#safety">Delivery &amp; returns</a></nav>
     </div>
+    <div class="footer-baseline"><div class="shell"><span>Republic of Ireland · EUR</span><span>Sample catalogue and prices</span></div></div>
   </footer>
   <dialog id="product-dialog" class="product-dialog" aria-labelledby="product-title">
     <div class="dialog-bar"><span>Sample product</span><button class="icon-button close" type="button" aria-label="Close product" autofocus><svg aria-hidden="true"><use href="#close-icon"></use></svg></button></div>
