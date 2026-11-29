@@ -94,7 +94,8 @@ for (const link of document.querySelectorAll("[data-jump]")) {
   link.addEventListener("click", () => {
     search.value = "";
     age.value = "all";
-    selectCategory(link.dataset.jump === "gift" ? "gift" : "all");
+    const destination = link.dataset.jump;
+    selectCategory(chips.some(chip => chip.dataset.filter === destination) ? destination : "all");
     if (link.dataset.jump === "age") age.focus({ preventScroll: true });
   });
 }
@@ -105,23 +106,30 @@ function setZoom(zoomed) {
   control.setAttribute("aria-label", zoomed ? "Reset product photo zoom" : "Enlarge product photo");
 }
 
+function openProduct(id) {
+  chosenProduct = catalog.get(id);
+  if (!chosenProduct) return;
+  byId("product-title").textContent = chosenProduct.name;
+  byId("product-price").textContent = prettyPrice(Number(chosenProduct.price));
+  byId("product-description").textContent = chosenProduct.description;
+  byId("product-age").textContent = `${chosenProduct.age}+`;
+  byId("product-code").textContent = chosenProduct.code;
+  const image = byId("detail-image");
+  image.src = `assets/${chosenProduct.id}.webp`;
+  image.alt = chosenProduct.name;
+  setZoom(false);
+  const addButton = byId("add-product");
+  addButton.disabled = (basket.get(chosenProduct.id) || 0) >= maxQuantity;
+  addButton.textContent = addButton.disabled ? "Basket quantity limit reached" : "Add to basket";
+  productDialog.showModal();
+  productDialog.scrollTop = 0;
+}
+
 for (const card of cardEls) {
-  card.querySelector("button").addEventListener("click", () => {
-    chosenProduct = card.dataset;
-    byId("product-title").textContent = chosenProduct.name;
-    byId("product-price").textContent = prettyPrice(Number(chosenProduct.price));
-    byId("product-description").textContent = chosenProduct.description;
-    byId("product-age").textContent = `${chosenProduct.age}+`;
-    byId("product-code").textContent = chosenProduct.code;
-    const image = byId("detail-image");
-    image.src = `assets/${chosenProduct.id}.webp`;
-    image.alt = chosenProduct.name;
-    setZoom(false);
-    byId("add-product").disabled = (basket.get(chosenProduct.id) || 0) >= maxQuantity;
-    byId("add-product").textContent = byId("add-product").disabled ? "Basket quantity limit reached" : "Add to basket";
-    productDialog.showModal();
-    productDialog.scrollTop = 0;
-  });
+  card.querySelector("button").addEventListener("click", () => openProduct(card.dataset.id));
+}
+for (const button of document.querySelectorAll("[data-open-product]")) {
+  button.addEventListener("click", () => openProduct(button.dataset.openProduct));
 }
 
 byId("zoom-photo").addEventListener("click", event => {
