@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Browse the Little Wood wooden toy shop prototype for Ireland.">
-  <meta name="theme-color" content="#fdfbf7">
+  <meta name="theme-color" content="#fffdf8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="assets/little-wood-mark.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/display.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/bricolage-display.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="shop.css">
   <script defer src="shop.js"></script>
   <title>Little Wood | Wooden toys for little worlds</title>
@@ -27,45 +27,45 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
     <div class="utility shell">
+      <a class="brand" href="#home" aria-label="Little Wood home"><img src="assets/little-wood-mark.svg" width="29" height="29" alt=""><span>Little Wood</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <details class="shop-menu" id="shop-menu">
+          <summary>Toys <svg aria-hidden="true"><use href="#chevron-i"></use></svg></summary>
+          <div class="menu-panel">
+            <div class="menu-inner shell">
+              <div class="menu-group">
+                <strong>Wooden toys</strong>
+                <a href="#shop">All wooden toys</a>
+                <a href="#shop?type=build">Build &amp; stack</a>
+                <a href="#shop?type=pretend">Pretend play</a>
+                <a href="#shop?type=puzzles">Puzzles</a>
+              </div>
+              <div class="menu-group">
+                <strong>Shop by age</strong>
+                <a href="#shop?age=1">For age 1</a>
+                <a href="#shop?age=2">For age 2</a>
+                <a href="#shop?age=3">For age 3</a>
+              </div>
+              <a class="menu-feature" href="#toy/fern-train">
+                <img src="assets/fern-train.webp" width="440" height="440" alt="" loading="lazy" decoding="async">
+                <span><strong>Fernwood Train</strong><span>€34.00</span></span>
+              </a>
+            </div>
+          </div>
+        </details>
+        <a href="#ages">Shop by age</a>
+        <a href="#gifts">Gifts</a>
+        <a href="#delivery-returns">Delivery &amp; help</a>
+      </nav>
       <div class="utility-start">
         <button class="icon-action mobile-trigger" id="open-menu" type="button" aria-label="Menu" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#menu-i"></use></svg></button>
         <a class="utility-search icon-action" href="#shop?focus=search" aria-label="Search toys"><svg aria-hidden="true"><use href="#search-i"></use></svg><span>Search toys</span></a>
       </div>
-      <a class="brand" href="#home" aria-label="Little Wood home"><img src="assets/little-wood-mark.svg" width="29" height="29" alt=""><span>Little Wood</span></a>
       <div class="utility-actions">
         <span class="market-label">Ireland <span>EUR</span></span>
         <button class="basket-trigger icon-action" id="open-bag" type="button" aria-label="Basket, 0 items" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#bag-i"></use></svg><span class="bag-count" id="bag-count">0</span></button>
       </div>
     </div>
-    <nav class="main-nav shell" aria-label="Main navigation">
-      <details class="shop-menu" id="shop-menu">
-        <summary>Toys <svg aria-hidden="true"><use href="#chevron-i"></use></svg></summary>
-        <div class="menu-panel">
-          <div class="menu-inner shell">
-            <div class="menu-group">
-              <strong>Wooden toys</strong>
-              <a href="#shop">All wooden toys</a>
-              <a href="#shop?type=build">Build &amp; stack</a>
-              <a href="#shop?type=pretend">Pretend play</a>
-              <a href="#shop?type=puzzles">Puzzles</a>
-            </div>
-            <div class="menu-group">
-              <strong>Shop by age</strong>
-              <a href="#shop?age=1">For age 1</a>
-              <a href="#shop?age=2">For age 2</a>
-              <a href="#shop?age=3">For age 3</a>
-            </div>
-            <a class="menu-feature" href="#toy/fern-train">
-              <img src="assets/fern-train.webp" width="440" height="440" alt="" loading="lazy" decoding="async">
-              <span><strong>Fernwood Train</strong><span>€34.00</span></span>
-            </a>
-          </div>
-        </div>
-      </details>
-      <a href="#ages">Shop by age</a>
-      <a href="#gifts">Gifts</a>
-      <a href="#delivery-returns">Delivery &amp; help</a>
-    </nav>
   </header>
 
   <main id="main" tabindex="-1">
@@ -78,9 +78,8 @@
             <a class="button" href="#shop">Shop wooden toys</a>
           </div>
           <picture class="hero-visual">
-            <source media="(max-width: 760px)" srcset="assets/railway-mobile.webp">
-            <source media="(max-width: 1450px)" srcset="assets/railway-medium.webp">
-            <img src="assets/railway.webp" width="1536" height="1024" alt="A wooden engine and two wagons beside an amber-lit tunnel" fetchpriority="high">
+            <source media="(max-width: 760px)" srcset="assets/hero-small.webp">
+            <img src="assets/hero.webp" width="1260" height="840" alt="A wooden train beside a toy cottage and an arch bridge" fetchpriority="high">
           </picture>
         </div>
       </section>
@@ -138,8 +137,8 @@
       <section class="story section-shell shell" aria-labelledby="story-title">
         <div class="story-panel">
           <picture>
-            <source media="(max-width: 760px)" srcset="assets/hero-small.webp">
-            <img src="assets/hero.webp" width="1260" height="840" alt="A wooden train beside a toy cottage and an arch bridge" loading="lazy" decoding="async">
+            <source media="(max-width: 760px)" srcset="assets/railway-mobile.webp">
+            <img src="assets/railway-medium.webp" width="1030" height="687" alt="A wooden train on tracks beside a warmly lit tunnel" loading="lazy" decoding="async">
           </picture>
           <div class="story-copy">
             <h2 id="story-title">Take the scenic route.</h2>

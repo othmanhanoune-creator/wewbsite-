@@ -1,35 +1,35 @@
-/* Hallmark 2.0 | Little Wood | ivory campaign, pine accents, editorial toy photography. */
+/* Hallmark 2.0 | Little Wood | sunlit playroom campaign, simple shop navigation, warm wood. */
 /* Impeccable review: clear shopping hierarchy, shared filter state and visible product information. */
 
 @font-face {
   font-family: "Little Wood Display";
-  src: url("assets/display.woff") format("woff");
-  font-weight: 400;
+  src: url("assets/bricolage-display.woff") format("woff");
+  font-weight: 620 800;
   font-style: normal;
   font-display: swap;
 }
 
 :root {
   color-scheme: light;
-  --canvas: #fdfbf7;
+  --canvas: #fffdf8;
   --white: #ffffff;
-  --ivory: #f3ebdc;
-  --shelf: #edf0e8;
+  --ivory: #faf1e3;
+  --shelf: #edf1e7;
   --sage: #e2e9dc;
   --rose: #f3e2d9;
   --ochre: #efe2c7;
   --lilac: #eae6ec;
   --ink: #23332c;
-  --pine: #2d493d;
-  --pine-deep: #1c352b;
+  --pine: #2e5543;
+  --pine-deep: #20372c;
   --muted: #52615a;
-  --line: #dcded3;
-  --strong-line: #bfc7bb;
+  --line: #e5dfd6;
+  --strong-line: #c3c9bb;
   --on-dark: #fdfbf7;
   --on-dark-muted: #dce5db;
   --footer-line: #567365;
   --focus: #a04b31;
-  --night: #192e2b;
+  --campaign: #f5ede0;
   --scrim: #142a23a1;
   --shadow: #132f2624;
   --transparent: transparent;
@@ -37,7 +37,7 @@
   --body: system-ui, -apple-system, "Segoe UI", sans-serif;
   --gutter: clamp(16px, 3.6vw, 58px);
   --width: 1260px;
-  --header-height: 126px;
+  --header-height: 83px;
   --section-space: clamp(52px, 6.2vw, 92px);
   --ease: cubic-bezier(.2,.7,.25,1);
   --radius: 5px;
@@ -74,8 +74,8 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 h1, h2, h3 {
   min-width: 0;
   color: var(--pine-deep);
-  font: 400 1.25rem/1.08 var(--display);
-  letter-spacing: -.03em;
+  font: 680 1.25rem/1.08 var(--display);
+  letter-spacing: -.029em;
   overflow-wrap: break-word;
 }
 h2 { font-size: clamp(2rem, 3.25vw, 2.9rem); }
@@ -159,14 +159,18 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .utility {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-areas: "brand nav search basket";
   align-items: center;
-  gap: 8px;
-  min-height: 76px;
+  gap: clamp(8px, 1.55vw, 21px);
+  min-height: 82px;
 }
 .utility-start, .utility-actions { display: flex; align-items: center; }
+.utility > .brand { grid-area: brand; justify-self: start; }
+.utility-start { grid-area: search; }
+.utility-actions { grid-area: basket; }
 .utility-actions { justify-content: end; gap: 15px; }
-.utility-search { margin-inline-start: -6px; padding-inline-end: 10px; font-size: .91rem; }
+.utility-search { padding-inline: 8px; font-size: .91rem; }
 .utility-search svg { width: 19px; height: 19px; }
 .mobile-trigger { display: none; }
 .brand {
@@ -175,7 +179,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   gap: 8px;
   width: fit-content;
   color: var(--pine-deep);
-  font: 400 2.23rem/1 var(--display);
+  font: 760 1.92rem/1 var(--display);
   text-decoration: none;
   letter-spacing: -.046em;
   white-space: nowrap;
@@ -195,7 +199,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
-.main-nav { display: flex; justify-content: center; align-items: stretch; gap: clamp(22px, 3.6vw, 54px); }
+.main-nav { grid-area: nav; display: flex; justify-content: center; align-items: stretch; gap: clamp(15px, 2.55vw, 36px); }
 .main-nav > a, .shop-menu > summary {
   display: flex;
   align-items: center;
@@ -245,26 +249,29 @@ details[open] > summary svg { transform: rotate(180deg); }
 .menu-feature > span { display: grid; gap: 4px; }
 .menu-feature:hover strong { text-decoration: underline; }
 
-.hero { position: relative; background: var(--ivory); }
+.hero { background: var(--campaign); }
 .hero-layout {
   display: grid;
-  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.17fr);
   align-items: center;
-  min-height: clamp(376px, 34vw, 488px);
+  gap: clamp(23px, 4.4vw, 68px);
+  padding-block: clamp(30px, 3.3vw, 49px);
 }
-.hero-copy { padding: 40px 30px 40px 0; }
-.hero-copy h1 { font-size: clamp(2.85rem, 5.55vw, 5.15rem); line-height: .99; letter-spacing: -.04em; }
+.hero-copy h1 { font-size: clamp(2.6rem, 5.05vw, 4.9rem); line-height: 1; letter-spacing: -.037em; }
 .hero-copy h1 span { display: block; }
-.hero-copy p { margin: 18px 0 23px; max-width: 33ch; color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.125rem); }
+.hero-copy p { margin: 17px 0 22px; max-width: 33ch; color: var(--muted); font-size: clamp(1rem, 1.48vw, 1.125rem); }
 .hero-copy .button { min-height: 52px; }
 .hero-visual {
-  position: absolute;
-  inset: 0 0 0 max(44%, calc(50% - 80px));
-  background: var(--night);
+  position: relative;
+  display: block;
+  overflow: clip;
+  aspect-ratio: 1.66;
+  border-radius: clamp(28px, 4.8vw, 68px) var(--radius) var(--radius) var(--radius);
+  background: var(--ivory);
 }
-.hero-visual img { width: 100%; height: 100%; object-fit: cover; object-position: 56% 61%; }
+.hero-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 64%; }
 
-.featured { padding-block: 30px clamp(36px, 5vw, 70px); background: var(--shelf); }
+.featured { padding-block: 28px clamp(39px, 5.2vw, 70px); background: var(--white); }
 .section-head {
   display: flex;
   align-items: baseline;
@@ -273,6 +280,13 @@ details[open] > summary svg { transform: rotate(180deg); }
   gap: 4px 13px;
   margin-bottom: 20px;
 }
+.featured .section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+}
+.featured h2 { grid-column: 2; }
+.featured .text-link { justify-self: end; }
 .section-head .text-link { white-space: nowrap; }
 .toy-rail, .products, .age-list {
   display: grid;
@@ -287,6 +301,7 @@ details[open] > summary svg { transform: rotate(180deg); }
   border-radius: var(--radius);
   background: var(--ivory);
 }
+.featured .toy-image { aspect-ratio: 1.16; }
 .toy-image img { height: 100%; object-fit: cover; transition: transform .26s var(--ease); }
 .toy-card:hover .toy-image img { transform: scale(1.036); }
 .toy-card > strong {
@@ -319,7 +334,7 @@ details[open] > summary svg { transform: rotate(180deg); }
   transition: transform .23s var(--ease);
 }
 .age-tile img { inset: 0 0 auto; height: 78%; object-position: center 52%; }
-.age-tile span, .gift-tile span { font: 400 clamp(1.25rem, 2.15vw, 1.9rem)/1.12 var(--display); }
+.age-tile span, .gift-tile span { font: 675 clamp(1.25rem, 2.15vw, 1.78rem)/1.12 var(--display); }
 .age-tile:hover span, .gift-tile:hover span { text-decoration: underline; }
 .age-tile:hover img, .gift-tile:hover img { transform: scale(1.04); }
 .age-arches, .gift-all { background: var(--sage); }
@@ -631,11 +646,19 @@ dialog::backdrop { background-color: var(--scrim); }
 @media (min-width: 761px) and (max-width: 1000px) {
   .products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .gift-tile { min-height: 104px; }
+  .market-label, .utility-search span { display: none; }
 }
 
 @media (max-width: 760px) {
   :root { --header-height: 65px; }
-  .utility { width: calc(100% - 18px); min-height: 64px; gap: 3px; }
+  .utility {
+    width: calc(100% - 18px);
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-areas: "search brand basket";
+    min-height: 64px;
+    gap: 3px;
+  }
+  .utility > .brand { justify-self: center; }
   .utility-start, .utility-actions { gap: 0; }
   .utility-search { margin-inline-start: 0; padding: 5px; }
   .utility-search span, .market-label, .main-nav { display: none; }
@@ -644,17 +667,18 @@ dialog::backdrop { background-color: var(--scrim); }
   .brand img { width: 24px; height: 24px; }
   .basket-trigger { padding: 4px; }
 
-  .hero-layout { display: flex; flex-direction: column; width: 100%; min-height: 0; }
-  .hero-copy { padding: 30px var(--gutter) 26px; text-align: center; }
-  .hero-copy h1 { font-size: clamp(2.6rem, 10.2vw, 4.1rem); }
-  .hero-copy p { margin: 11px auto 14px; max-width: 29ch; }
-  .hero-copy .button { min-height: 48px; }
-  .hero-visual { position: relative; inset: auto; width: 100%; aspect-ratio: 1.57; max-height: 340px; }
-  .hero-visual img { position: absolute; inset: 0; object-position: 54% 70%; }
+  .hero-layout { grid-template-columns: minmax(0, 1fr); gap: 21px; padding-block: 24px 20px; }
+  .hero-copy { text-align: left; }
+  .hero-copy h1 { font-size: clamp(2.45rem, 10vw, 4.05rem); }
+  .hero-copy p { margin: 9px 0 13px; max-width: 31ch; }
+  .hero-copy .button { min-height: 47px; }
+  .hero-visual { aspect-ratio: 1.7; max-height: 315px; border-top-left-radius: 30px; }
+  .hero-visual img { object-position: 54% 70%; }
 
-  .featured { padding-top: 19px; }
+  .featured { padding-top: 16px; }
   .section-head { margin-bottom: 13px; }
-  .featured h2 { font-size: clamp(1.7rem, 6.85vw, 2.35rem); }
+  .featured .section-head { display: flex; }
+  .featured h2 { font-size: clamp(1.55rem, 6.4vw, 2.3rem); }
   .section-head .text-link { font-size: .88rem; }
   .toy-rail {
     grid-template-columns: none;
@@ -699,7 +723,7 @@ dialog::backdrop { background-color: var(--scrim); }
   .brand { font-size: 1.43rem; }
   .brand img { width: 22px; height: 22px; }
   .hero-copy h1 { font-size: 2.4rem; }
-  .hero-copy { padding-top: 25px; }
+  .hero-layout { padding-top: 22px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
