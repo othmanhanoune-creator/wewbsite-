@@ -7,6 +7,10 @@ const search = byId("catalog-search");
 const age = byId("age");
 const budget = byId("budget");
 const shopMenu = byId("shop-menu");
+const shopView = byId("shop");
+const homeView = byId("home-view");
+const filterPanel = byId("catalogue-filters");
+const narrowCatalogue = matchMedia("(max-width: 850px)");
 const chips = [...document.querySelectorAll("[data-filter]")];
 const productDialog = byId("product-dialog");
 const bagDialog = byId("bag-dialog");
@@ -74,52 +78,137 @@ function applyFilters() {
     card.hidden = !(matchesCategory && matchesAge && matchesBudget && matchesSearch);
     if (!card.hidden) count++;
   }
-  byId("results").textContent = `${count} ${count === 1 ? "toy" : "toys"} found.`;
+  byId("results").textContent = `${count} ${count === 1 ? "toy" : "toys"}`;
   byId("empty-results").hidden = count > 0;
+  const selections = [
+    category === "all" ? "" : chips.find(chip => chip.dataset.filter === category).textContent,
+    selectedAge === "all" ? "" : age.selectedOptions[0].textContent,
+    selectedBudget === "all" ? "" : budget.selectedOptions[0].textContent,
+    query ? `Search: ${search.value.trim()}` : "",
+  ].filter(Boolean);
+  const activeFilters = byId("active-filters");
+  activeFilters.replaceChildren(...selections.map(label => element("li", label)));
+  activeFilters.hidden = selections.length === 0;
+  byId("reset-filters").hidden = selections.length === 0;
 }
 
 function selectCategory(value) {
-  category = value;
-  for (const chip of chips) chip.setAttribute("aria-pressed", String(chip.dataset.filter === value));
+  category = chips.some(chip => chip.dataset.filter === value) ? value : "all";
+  for (const chip of chips) chip.setAttribute("aria-pressed", String(chip.dataset.filter === category));
   applyFilters();
 }
 
-for (const chip of chips) chip.addEventListener("click", () => selectCategory(chip.dataset.filter));
-search.addEventListener("input", applyFilters);
-age.addEventListener("change", applyFilters);
-budget.addEventListener("change", applyFilters);
+function shopHash(filters) {
+  const params = new URLSearchParams();
+  for (const [name, value] of Object.entries(filters)) {
+    if (value && value !== "all") params.set(name, value);
+  }
+  return params.size ? `#shop?${params}` : "#shop";
+}
+
+function updateFilterUrl() {
+  const hash = shopHash({ type: category, age: age.value, budget: budget.value, q: search.value.trim() });
+  history.replaceState(null, "", hash);
+}
+
+function selectOption(control, value) {
+  control.value = Array.from(control.options).some(option => option.value === value) ? value : "all";
+}
+
+function renderRoute(moveFocus = false) {
+  const hash = location.hash.slice(1);
+  const [path, query] = hash.split("?", 2);
+  const showCatalogue = path === "shop" || path === "catalog-search";
+  const enteredCatalogue = showCatalogue && shopView.hidden;
+  homeView.hidden = showCatalogue;
+  shopView.hidden = !showCatalogue;
+  shopMenu.open = false;
+  document.title = showCatalogue ? "Shop wooden toys | Little Wood" : "Little Wood · Wooden toys for little worlds";
+
+  if (showCatalogue) {
+    const params = new URLSearchParams(query);
+    selectOption(age, params.get("age"));
+    selectOption(budget, params.get("budget"));
+    search.value = (params.get("q") || "").slice(0, 80);
+    if (enteredCatalogue || !moveFocus) filterPanel.open = !narrowCatalogue.matches;
+    selectCategory(params.get("type"));
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      if (path === "catalog-search" || params.get("focus") === "search") {
+        search.focus({ preventScroll: true });
+      } else if (moveFocus) {
+        byId("shop-title").focus({ preventScroll: true });
+      }
+    });
+    return;
+  }
+
+  requestAnimationFrame(() => {
+    updateRailControls();
+    if (!path || path === "home") {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    } else {
+      byId(path)?.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  });
+}
+
+for (const chip of chips) {
+  chip.addEventListener("click", () => {
+    selectCategory(chip.dataset.filter);
+    updateFilterUrl();
+  });
+}
+for (const control of [search, age, budget]) {
+  control.addEventListener(control === search ? "input" : "change", () => {
+    applyFilters();
+    updateFilterUrl();
+  });
+}
 byId("reset-filters").addEventListener("click", () => {
   search.value = "";
   age.value = "all";
   budget.value = "all";
   selectCategory("all");
-  chips[0].focus({ preventScroll: true });
+  updateFilterUrl();
+  byId("shop-title").focus({ preventScroll: true });
 });
 
 for (const link of document.querySelectorAll("[data-jump]")) {
+  link.href = shopHash({ type: link.dataset.jump, age: link.dataset.filterAge, budget: link.dataset.filterBudget });
   link.addEventListener("click", () => {
-    search.value = "";
-    age.value = link.dataset.filterAge || "all";
-    budget.value = link.dataset.filterBudget || "all";
-    shopMenu.open = false;
-    const destination = link.dataset.jump;
-    selectCategory(chips.some(chip => chip.dataset.filter === destination) ? destination : "all");
+    if (link.hash === location.hash) renderRoute(true);
   });
 }
-
+const searchLink = document.querySelector("[data-search-link]");
+searchLink.href = shopHash({ focus: "search" });
+searchLink.addEventListener("click", () => {
+  if (searchLink.hash === location.hash) search.focus();
+});
+document.querySelector(".skip").addEventListener("click", event => {
+  event.preventDefault();
+  const target = shopView.hidden ? byId("main") : byId("shop-title");
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ block: "start" });
+});
+for (const link of document.querySelectorAll("[data-open-help]")) {
+  link.addEventListener("click", () => { byId(link.dataset.openHelp).open = true; });
+}
 document.addEventListener("click", event => {
   if (shopMenu.open && !shopMenu.contains(event.target)) shopMenu.open = false;
 });
 shopMenu.addEventListener("keydown", event => {
-  if (event.key === "Escape" && shopMenu.open) {
-    shopMenu.open = false;
-    shopMenu.querySelector("summary").focus();
-  }
+  if (event.key !== "Escape" || !shopMenu.open) return;
+  shopMenu.open = false;
+  shopMenu.querySelector("summary").focus();
 });
+window.addEventListener("hashchange", () => renderRoute(true));
+narrowCatalogue.addEventListener("change", event => { filterPanel.open = !event.matches; });
 
 const featuredRail = byId("featured-rail");
 const railButtons = [...document.querySelectorAll("[data-rail-step]")];
 function updateRailControls() {
+  if (homeView.hidden) return;
   railButtons[0].disabled = featuredRail.scrollLeft <= 2;
   railButtons[1].disabled = featuredRail.scrollLeft + featuredRail.clientWidth >= featuredRail.scrollWidth - 2;
 }
@@ -132,7 +221,6 @@ for (const button of railButtons) {
 }
 featuredRail.addEventListener("scroll", updateRailControls, { passive: true });
 window.addEventListener("resize", updateRailControls);
-updateRailControls();
 
 function setZoom(zoomed) {
   const control = byId("zoom-photo");
@@ -149,7 +237,7 @@ function openProduct(id) {
   byId("product-age").textContent = `${chosenProduct.age}+`;
   byId("product-code").textContent = chosenProduct.code;
   const image = byId("detail-image");
-  image.src = `assets/${chosenProduct.id}.webp`;
+  image.src = chosenProduct.image;
   image.alt = chosenProduct.name;
   setZoom(false);
   const addButton = byId("add-product");
@@ -159,11 +247,14 @@ function openProduct(id) {
   productDialog.scrollTop = 0;
 }
 
-for (const card of cardEls) {
-  card.querySelector("button").addEventListener("click", () => openProduct(card.dataset.id));
-}
 for (const button of document.querySelectorAll("[data-open-product]")) {
-  button.addEventListener("click", () => openProduct(button.dataset.openProduct));
+  button.addEventListener("click", () => {
+    if (shopMenu.contains(button)) {
+      shopMenu.open = false;
+      shopMenu.querySelector("summary").focus({ preventScroll: true });
+    }
+    openProduct(button.dataset.openProduct);
+  });
 }
 
 byId("zoom-photo").addEventListener("click", event => {
@@ -210,7 +301,7 @@ function renderBasket() {
     const toy = catalog.get(id);
     const line = element("div", undefined, "bag-line");
     const image = element("img");
-    image.src = `assets/${toy.id}.webp`;
+    image.src = toy.image;
     image.alt = "";
     image.width = 72;
     image.height = 72;
@@ -302,4 +393,4 @@ for (const dialog of [productDialog, bagDialog, checkoutDialog]) {
 }
 
 updateBadge();
-applyFilters();
+renderRoute();
